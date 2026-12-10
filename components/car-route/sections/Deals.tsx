@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, Car, Gear, Snowflake, Star, UserCircle } from "@phosphor-icons/react";
 
 import { DEALS, Photo, TESTIMONIALS } from "../shared";
@@ -17,7 +18,7 @@ export default function Deals({ onSearch }: { onSearch: () => void }) {
             {DEALS.map((deal) => (
               <article key={deal.name} className="flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-colors hover:border-[#1572D3]/30">
                 <div>
-                  <div className="flex h-36 items-center justify-center overflow-hidden rounded-xl bg-[#F3F8FE] p-3">
+                  <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl bg-[#F3F8FE] p-3">
                     <Photo src={deal.image} fallback={deal.fallback} alt={deal.name} className="h-full w-full rounded-lg object-cover" />
                   </div>
                   <h3 className="mt-4 text-base font-semibold">{deal.name}</h3>
@@ -38,9 +39,9 @@ export default function Deals({ onSearch }: { onSearch: () => void }) {
                     <span className="text-xs text-[#6D6D6D]">Price</span>
                     <span className="text-base font-bold">{deal.price}<span className="text-xs font-normal text-[#9C9C9C]">/day</span></span>
                   </div>
-                  <a href="#booking" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1572D3] px-4 py-3 text-xs font-medium text-white transition-colors hover:bg-[#105AA8]">
+                  <Link href="#booking" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1572D3] px-4 py-3 text-xs font-medium text-white transition-colors hover:bg-[#105AA8]">
                     Rent now <ArrowRight size={14} aria-hidden="true" />
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -62,7 +63,7 @@ export default function Deals({ onSearch }: { onSearch: () => void }) {
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
             {TESTIMONIALS.map((item) => (
               <article key={item.name} className="grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] sm:grid-cols-12">
-                <div className="h-60 sm:col-span-5 sm:h-auto">
+                <div className="relative h-60 sm:col-span-5 sm:h-auto">
                   <Photo src={item.image} fallback={item.fallback} alt={item.name} className="h-full w-full object-cover" />
                 </div>
                 <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">

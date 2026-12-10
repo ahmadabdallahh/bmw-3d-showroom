@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { List, X } from "@phosphor-icons/react";
@@ -96,14 +97,14 @@ export default function CarRoutePage() {
           <Logo />
           <nav aria-label="Primary navigation" className="hidden items-center gap-8 text-sm font-medium md:flex">
             {NAV_LINKS.map((link) => (
-              <a key={link.label} href={link.href} className="transition-colors hover:text-[#1572D3]">
+              <Link key={link.label} href={link.href} className="transition-colors hover:text-[#1572D3]">
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3 sm:gap-5">
-            <a href="#login" className="hidden px-2 py-2 text-sm font-medium hover:text-[#1572D3] sm:block">Log in</a>
-            <a href="#signup" className="rounded-lg bg-[#1572D3] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#105AA8]">Sign up</a>
+            <Link href="#login" className="hidden px-2 py-2 text-sm font-medium hover:text-[#1572D3] sm:block">Log in</Link>
+            <Link href="#signup" className="rounded-lg bg-[#1572D3] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#105AA8]">Sign up</Link>
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -119,9 +120,9 @@ export default function CarRoutePage() {
           <nav aria-label="Mobile navigation" className="border-t border-slate-100 bg-white px-4 py-4 md:hidden">
             <div className="flex flex-col gap-3 text-sm font-medium">
               {NAV_LINKS.map((link) => (
-                <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="py-1">
+                <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="py-1">
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
           </nav>

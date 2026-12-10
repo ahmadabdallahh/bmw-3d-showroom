@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { DownloadSimple, Envelope, MapPin, Phone } from "@phosphor-icons/react";
 
 import { FOOTER_COLUMNS, Logo, Photo } from "../shared";
@@ -18,20 +19,20 @@ export default function Outro() {
               Faster booking and exclusive deals in your pocket.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="#top" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white hover:bg-black">
+              <Link href="#top" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white hover:bg-black">
                 <DownloadSimple size={20} aria-hidden="true" />
                 <span className="text-left leading-tight">
                   <span className="block text-[10px] uppercase tracking-wider text-slate-300">Get it on</span>
                   <span className="block text-sm font-semibold">Google Play</span>
                 </span>
-              </a>
-              <a href="#top" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white hover:bg-black">
+              </Link>
+              <Link href="#top" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white hover:bg-black">
                 <DownloadSimple size={20} aria-hidden="true" />
                 <span className="text-left leading-tight">
                   <span className="block text-[10px] text-slate-300">Download on the</span>
                   <span className="block text-sm font-semibold">App Store</span>
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="flex justify-center lg:col-span-6 lg:justify-end">
@@ -45,12 +46,14 @@ export default function Outro() {
                 <div className="rounded-xl bg-[#F3F8FE] p-3">
                   <div className="text-[11px] text-[#6D6D6D]">Available near you</div>
                   <div className="mt-1 text-sm font-bold">BMW M4 CSL</div>
-                  <Photo
-                    src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80"
-                    fallback="https://picsum.photos/seed/m4-app-card/600/400"
-                    alt="Car preview in the Rentcars app"
-                    className="mt-2 h-32 w-full rounded-lg object-cover"
-                  />
+                  <div className="relative mt-2 h-32 w-full">
+                    <Photo
+                      src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80"
+                      fallback="https://picsum.photos/seed/m4-app-card/600/400"
+                      alt="Car preview in the Rentcars app"
+                      className="rounded-lg object-cover"
+                    />
+                  </div>
                 </div>
                 <div className="flex items-center justify-between pt-1">
                   <div>
@@ -82,7 +85,7 @@ export default function Outro() {
                 <ul className="space-y-2.5 text-xs text-slate-400">
                   {column.links.map((link) => (
                     <li key={link}>
-                      <a href="#top" className="transition-colors hover:text-white">{link}</a>
+                      <Link href="#top" className="transition-colors hover:text-white">{link}</Link>
                     </li>
                   ))}
                 </ul>

@@ -78,12 +78,14 @@ export default function Intro() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="flex items-center justify-center lg:col-span-6">
             <div className="flex h-72 w-72 rotate-6 items-center justify-center rounded-3xl bg-[#F3F8FE] sm:h-96 sm:w-96">
-              <Photo
-                src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1000&q=80"
-                fallback="https://picsum.photos/seed/coupe-studio/1000/700"
-                alt="Silver performance coupe"
-                className="h-56 w-full max-w-md -rotate-6 rounded-2xl object-cover shadow-lg sm:h-64"
-              />
+              <div className="relative h-56 w-full max-w-md -rotate-6 rounded-2xl shadow-lg sm:h-64">
+                <Photo
+                  src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1000&q=80"
+                  fallback="https://picsum.photos/seed/coupe-studio/1000/700"
+                  alt="Silver performance coupe"
+                  className="rounded-2xl object-cover"
+                />
+              </div>
             </div>
           </div>
           <div className="space-y-6 lg:col-span-6">

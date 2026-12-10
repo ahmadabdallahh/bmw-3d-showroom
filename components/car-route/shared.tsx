@@ -1,6 +1,8 @@
 "use client";
 
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Component, useState, type ErrorInfo, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Car } from "@phosphor-icons/react";
 
 export const BRAND = "#1572D3";
@@ -57,7 +59,7 @@ export const DEALS = [
     air: "Air conditioning",
     doors: "2 Doors",
     price: "$2,100",
-    image: "https://images.unsplash.com/photo-1614200179396-2bdb77wq8c7b?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=600&q=80",
     fallback: "https://picsum.photos/seed/audi-r8-rental/600/400",
   },
   {
@@ -81,7 +83,7 @@ export const DEALS = [
     air: "Air conditioning",
     doors: "2 Doors",
     price: "$2,300",
-    image: "https://images.unsplash.com/photo-1542362567-89113e52632c?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80",
     fallback: "https://picsum.photos/seed/huracan-rental/600/400",
   },
 ];
@@ -109,21 +111,24 @@ export const FOOTER_COLUMNS = [
   { title: "About Rentcars", links: ["Why choose us", "Our Story", "Investor Relations", "Press Center", "Advertise"] },
 ];
 
-export function Photo({ src, fallback, alt, className }: {
+export function Photo({ src, fallback, alt, className, sizes = "(max-width: 768px) 100vw, 50vw" }: {
   src: string;
   fallback: string;
   alt: string;
   className: string;
+  sizes?: string;
 }) {
+  // Why: derive the failed source during render instead of syncing in an effect.
+  const [failed, setFailed] = useState(false);
+  const source = failed ? fallback : src;
+
   return (
-    <img alt={alt}
-      src={src}
-      loading="lazy"
+    <Image alt={alt}
+      src={source}
+      fill
+      sizes={sizes}
       className={className}
-      onError={(event) => {
-        const image = event.currentTarget;
-        if (image.src !== fallback) image.src = fallback;
-      }}
+      onError={() => setFailed(true)}
     />
   );
 }
@@ -156,12 +161,12 @@ class ViewerBoundary extends Component<{ children: ReactNode }, { failed: boolea
 
 export function Logo() {
   return (
-    <a href="#top" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[#1572D3]">
+    <Link href="#top" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[#1572D3]">
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1572D3] text-white">
         <Car size={16} weight="bold" aria-hidden="true" />
       </span>
       <span>RENTCARS</span>
-    </a>
+    </Link>
   );
 }
 

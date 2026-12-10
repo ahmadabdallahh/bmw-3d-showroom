@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import type { RefObject } from "react";
 import { CalendarBlank, DownloadSimple, MapPin } from "@phosphor-icons/react";
 
@@ -37,20 +38,20 @@ export default function Hero({
             Get a car wherever and whenever you need it with your iOS and Android device.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#download-app" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white transition-colors hover:bg-black">
+            <Link href="#download-app" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white transition-colors hover:bg-black">
               <DownloadSimple size={20} aria-hidden="true" />
               <span className="text-left leading-tight">
                 <span className="block text-[10px] uppercase tracking-wider text-slate-300">Get it on</span>
                 <span className="block text-sm font-semibold">Google Play</span>
               </span>
-            </a>
-            <a href="#download-app" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white transition-colors hover:bg-black">
+            </Link>
+            <Link href="#download-app" className="inline-flex items-center gap-2 rounded-lg bg-[#242424] px-4 py-3 text-white transition-colors hover:bg-black">
               <DownloadSimple size={20} aria-hidden="true" />
               <span className="text-left leading-tight">
                 <span className="block text-[10px] text-slate-300">Download on the</span>
                 <span className="block text-sm font-semibold">App Store</span>
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
